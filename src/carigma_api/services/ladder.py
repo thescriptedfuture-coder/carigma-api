@@ -151,7 +151,7 @@ def _interview(s: Signals) -> dict[str, Any]:
         "primary": (
             {"label": "Open your prep", "route": f"/tracker/{s.interview_id}#prep"}
             if s.interview_id
-            else {"label": "Open the pipeline", "route": "/tracker"}
+            else {"label": "Open the tracker", "route": "/tracker"}
         ),
         "when": when.isoformat(),
     }

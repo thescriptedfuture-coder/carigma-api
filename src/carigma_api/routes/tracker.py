@@ -138,7 +138,7 @@ def get_board(
         rows = _rows(_db(request, settings), user.id)
     except Exception as exc:
         logger.exception("could not read the pipeline for %s", user.id)
-        raise _unavailable("your pipeline") from exc
+        raise _unavailable("your tracker") from exc
 
     now = datetime.now(UTC)
     return {
