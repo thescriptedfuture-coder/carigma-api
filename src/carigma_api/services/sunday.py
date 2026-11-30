@@ -305,7 +305,7 @@ def _match_fact(db: Any, user_id: str, start: str, end: str) -> list[ReviewFact]
         ReviewFact(
             Direction.NEUTRAL,
             f"Career Scout found {_plural(len(rows), 'new match', 'new matches')}",
-            "CAREER SCOUT · FIRST SEEN THIS WEEK",
+            "Career Scout: first seen this week",
         )
     ]
 
