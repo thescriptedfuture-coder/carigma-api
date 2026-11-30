@@ -268,7 +268,7 @@ def test_one_lapse_renders_a_banner_that_says_what_was_done() -> None:
     card = standing_by_card(since=date(2026, 8, 10), lapses=1, facts=(), streak=Streak(7))
 
     assert card["presentation"] == "banner"
-    assert "standing plan was adopted" in card["body"]
+    assert "runs on a basic plan" in card["body"]
     assert "Nothing piled up" in card["body"]
 
 

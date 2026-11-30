@@ -173,14 +173,14 @@ def schedule(
 #: fact, then the one place to change it — never a verdict on the person.
 EMPTY: dict[Standing, dict[str, str]] = {
     Standing.NONE: {
-        "happened": "No week is signed yet.",
-        "why": "Your posts follow the week you sign — each post on it becomes a slot here.",
-        "next": "Plan this week on Progress. It proposes your usual posting days.",
+        "happened": "No week is approved yet.",
+        "why": "Your posts follow the week you approve: each post in it becomes a slot here.",
+        "next": "Plan this week on the Weekly plan page. It suggests your usual posting days.",
     },
     Standing.PROPOSED: {
-        "happened": "This week's plan is waiting for your signature.",
-        "why": "Nothing is scheduled until you sign it.",
-        "next": "Read it and sign it on Progress.",
+        "happened": "This week's plan is waiting for your approval.",
+        "why": "Nothing is scheduled until you approve it.",
+        "next": "Review and approve it on the Weekly plan page.",
     },
     Standing.DECLINED: {
         "happened": "You declined this week's plan.",
@@ -188,24 +188,24 @@ EMPTY: dict[Standing, dict[str, str]] = {
         "next": "A new week starts on Monday.",
     },
     Standing.SIGNED: {
-        "happened": "The week you signed has no post in it.",
-        "why": "Posts follow the week you sign.",
-        "next": "To add one, change this week on Progress.",
+        "happened": "The week you approved has no post in it.",
+        "why": "Posts follow the week you approve.",
+        "next": "To add one, change this week's plan on the Weekly plan page.",
     },
     Standing.ADOPTED: {
         "happened": "This week's plan has no post in it.",
         "why": "It carried over when Sunday's plan went unanswered.",
-        "next": "To add one, change this week on Progress.",
+        "next": "To add one, change this week's plan on the Weekly plan page.",
     },
 }
 
 #: Where each empty state's one control lives.
 EMPTY_ACTION: dict[Standing, dict[str, str] | None] = {
     Standing.NONE: {"label": "Plan this week", "route": "/progress"},
-    Standing.PROPOSED: {"label": "Read and sign", "route": "/progress"},
+    Standing.PROPOSED: {"label": "Review and approve", "route": "/progress"},
     Standing.DECLINED: None,
-    Standing.SIGNED: {"label": "Change this week", "route": "/progress"},
-    Standing.ADOPTED: {"label": "Change this week", "route": "/progress"},
+    Standing.SIGNED: {"label": "Change this week's plan", "route": "/progress"},
+    Standing.ADOPTED: {"label": "Change this week's plan", "route": "/progress"},
 }
 
 

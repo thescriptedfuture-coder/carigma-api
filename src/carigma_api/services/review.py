@@ -168,16 +168,16 @@ def standing_by_card(
 
     if presentation == "banner":
         # One skip: say what was done, offer the review once, move on.
-        title = f"{_long_date(since)} passed without a review"
+        title = f"{_long_date(since)} passed without an approved plan"
         body = (
-            "A conservative standing plan was adopted: scans and decay tracking "
-            "continue, new drafts paused. Nothing piled up."
+            "So this week runs on a basic plan: scans and score tracking carry on, "
+            "and new post drafts are paused. Nothing piled up."
         )
     else:
         title = f"Standing by since {_short_date(since)}"
         body = f"{sundays} passed. Here's what actually happened."
 
-    actions = [{"label": "Pick up the thread — plan this week", "action": "propose_re_entry"}]
+    actions = [{"label": "Start again — plan this week", "action": "propose_re_entry"}]
     if offers_fortnightly(lapses):
         actions.append({"label": "Switch to fortnightly", "action": "set_cadence_fortnightly"})
 

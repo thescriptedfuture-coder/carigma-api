@@ -136,7 +136,7 @@ def test_signing_next_week_says_see_you_monday(client: TestClient) -> None:
         WeeklyContract(week_start=next_monday, items=items(), state=ContractState.APPROVED),
         today=this_monday(),
     )
-    assert copy["message"] == "See you Monday."
+    assert copy["message"] == "Approved. See you Monday."
 
 
 def test_signing_a_week_already_running_never_sends_anyone_away(client: TestClient) -> None:
@@ -226,7 +226,7 @@ def test_signing_a_week_with_nothing_left_says_that_rather_than_a_next_day(
 
     copy = signing_copy(signed, today=monday + timedelta(days=5))  # a Saturday
 
-    assert "already behind it" in copy["message"]
+    assert "already over" in copy["message"]
 
 
 def test_partial_approval_is_honoured_over_the_wire(client: TestClient) -> None:

@@ -791,7 +791,7 @@ def test_no_contract_schedules_nothing_and_says_where_to_plan(client: TestClient
 
     assert body["slots"] == []
     assert body["standing"] == "none"
-    assert body["empty"]["happened"] == "No week is signed yet."
+    assert body["empty"]["happened"] == "No week is approved yet."
     assert body["empty"]["action"] == {"label": "Plan this week", "route": "/progress"}
     # Not a pause: nobody set a cadence to zero.
     assert body["streak"]["paused"] is False
@@ -805,7 +805,7 @@ def test_a_proposed_week_is_not_a_schedule_until_it_is_signed(client: TestClient
 
     assert body["slots"] == []
     assert body["standing"] == "proposed"
-    assert "waiting for your signature" in body["empty"]["happened"]
+    assert "waiting for your approval" in body["empty"]["happened"]
 
 
 def test_a_declined_week_schedules_nothing_and_offers_no_false_door(client: TestClient) -> None:
@@ -846,7 +846,7 @@ def test_a_signed_week_without_the_post_row_is_not_called_a_pause(client: TestCl
     assert body["slots"] == []
     assert body["cadence_label"] == "No posts this week"
     assert body["streak"]["paused"] is False
-    assert body["empty"]["happened"] == "The week you signed has no post in it."
+    assert body["empty"]["happened"] == "The week you approved has no post in it."
 
 
 def test_a_day_not_on_the_signed_week_has_no_slot(client: TestClient) -> None:
@@ -855,7 +855,7 @@ def test_a_day_not_on_the_signed_week_has_no_slot(client: TestClient) -> None:
     res = client.get("/posts/week/MON", headers=auth(make_token()))
 
     assert res.status_code == 404
-    assert "week you signed" in res.json()["detail"]["message"]
+    assert "week you approved" in res.json()["detail"]["message"]
 
 
 def test_an_unreadable_contract_is_not_an_empty_week(client: TestClient) -> None:

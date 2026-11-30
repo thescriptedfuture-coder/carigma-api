@@ -165,12 +165,12 @@ def test_ravis_week_is_reviewed_with_a_receipt_on_every_line(db: FakeDB) -> None
     facts = _facts(db)
     assert report.reviewed == 1
     assert [(f["text"], f["receipt"]) for f in facts] == [
-        ("0 of 1 planned post published", "NOT MARKED PUBLISHED THU"),
+        ("0 of 1 planned post published", "not marked published: Thu"),
         # 16:36 UTC is 22:06 in India, and it is when he MARKED it.
-        ("1 post published outside your plan", "MARK-PUBLISHED SUN 22:06"),
+        ("1 post published outside your plan", "Marked published Sun 22:06"),
         # Two moves to offer, one application: one offer.
-        ("Saved 1 role", "TRACKER · GLOBEX"),
-        ("Offer stage: 1 application", "TRACKER · ACME"),
+        ("Saved 1 role", "From your tracker: Globex"),
+        ("Offer stage: 1 application", "From your tracker: Acme"),
     ]
     assert all(f["receipt"].strip() for f in facts)
 
@@ -212,7 +212,7 @@ def test_a_week_that_all_shipped_says_so_with_the_times(db: FakeDB) -> None:
     first = _facts(db)[0]
     assert first["direction"] == "done"
     assert first["text"] == "2 of 2 planned posts published"
-    assert first["receipt"] == "MARK-PUBLISHED MON 09:04 · THU 09:02"
+    assert first["receipt"] == "Marked published Mon 09:04 · Thu 09:02"
 
 
 def test_a_skip_is_a_fact_with_its_reason_not_a_failure(db: FakeDB) -> None:
@@ -247,7 +247,7 @@ def test_a_falling_score_is_stated_as_a_fall(db: FakeDB) -> None:
 
     score = next(f for f in _facts(db) if "score" in f["text"])
     assert (score["direction"], score["text"]) == ("down", "Profile score 62 → 58")
-    assert score["receipt"] == "SCORE · MEASURED THU 15 OCT"
+    assert score["receipt"] == "Score measured Thu 15 Oct"
 
 
 def test_new_matches_are_counted_from_when_they_were_first_seen(db: FakeDB) -> None:
@@ -504,4 +504,7 @@ def test_a_long_pipeline_receipt_names_three_and_counts_the_rest(db: FakeDB) -> 
 
     fact = next(f for f in _facts(db) if "interview" in f["text"])
     assert fact["text"] == "Moved to interview: 4 applications"
-    assert fact["receipt"] == "TRACKER · HDFC BANK, NIC (NATIONAL INFORMATICS C…, DELOITTE +1 MORE"
+    assert (
+        fact["receipt"]
+        == "From your tracker: HDFC Bank, NIC (National Informatics C…, Deloitte and 1 more"
+    )

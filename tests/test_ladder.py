@@ -335,9 +335,10 @@ def test_an_unsigned_week_is_not_a_quiet_day() -> None:
     decision = choose(signals(unsigned_week="this", unsigned_posts=5))
 
     assert decision.primary["key"] == "sign_week"
-    assert decision.primary["title"] == "This week's plan is waiting for your signature"
+    assert decision.primary["title"] == "This week's plan is waiting for your approval"
     assert (
-        decision.primary["body"] == "5 posts on your days. Nothing is scheduled until you sign it."
+        decision.primary["body"]
+        == "5 posts on your days. Nothing is scheduled until you approve it."
     )
     assert decision.primary["primary"]["route"] == "/progress"
 
@@ -348,7 +349,7 @@ def test_on_sunday_evening_the_review_travels_inside_the_signing_card() -> None:
         signals(unsigned_week="next", unsigned_posts=5, review_label="12–18 Oct", review_lines=8)
     )
 
-    assert decision.primary["title"] == "Next week's plan is ready to sign"
+    assert decision.primary["title"] == "Next week's plan is ready to approve"
     assert decision.primary["body"].startswith("Your review of 12–18 Oct is in — 8 lines.")
     assert "week_review" not in {d["key"] for d in decision.deferred}
 
