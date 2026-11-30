@@ -373,7 +373,7 @@ def put_targets(
     days = ", ".join(d.title() for d in CADENCE_DAYS.get(shown["cadence"] or DEFAULT_CADENCE, ()))
     shown["note"] = (
         f"The next plan you are offered proposes {shown['cadence']} posts a week — {days}. "
-        "A week you have already signed stays as you signed it."
+        "A week you have already approved stays as you approved it."
     )
     return shown
 

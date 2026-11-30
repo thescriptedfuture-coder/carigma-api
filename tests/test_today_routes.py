@@ -702,7 +702,7 @@ def test_on_sunday_evening_today_asks_for_next_weeks_signature(
     primary = client.get("/today", headers=token()).json()["primary_action"]
 
     assert primary["key"] == "sign_week"
-    assert primary["title"] == "Next week's plan is ready to sign"
+    assert primary["title"] == "Next week's plan is ready to approve"
     assert primary["body"].startswith("Your review of 19–25 Oct is in — 2 lines.")
     assert primary["primary"]["route"] == "/progress"
 
@@ -739,7 +739,7 @@ def test_an_unsigned_week_is_never_reported_as_a_quiet_day(
 
     primary = client.get("/today", headers=token()).json()["primary_action"]
 
-    assert primary["title"] == "This week's plan is waiting for your signature"
+    assert primary["title"] == "This week's plan is waiting for your approval"
 
 
 def test_unreadable_weeks_ask_for_no_signature(wired, monkeypatch: pytest.MonkeyPatch) -> None:  # type: ignore[no-untyped-def]

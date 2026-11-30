@@ -183,9 +183,9 @@ def get_contract(
         # true one: Sunday's pass reviews the weeks people plan, so a review
         # follows a plan — "your first review builds Sunday" was unconditional.
         payload["day_one"] = {
-            "happened": "Your first review has not been built yet.",
-            "why": "Reviews are built Sunday evening from the weeks you plan.",
-            "next": "Plan this week, and its review builds Sunday at 18:00.",
+            "happened": "You don't have a weekly review yet.",
+            "why": "Every Sunday evening Carigma reviews the week you planned.",
+            "next": "Plan this week, and its review arrives on Sunday at 18:00.",
         }
     if contract is not None and contract.state.is_decided:
         # The same copy the signature returned, on a reload. It used to exist
@@ -225,8 +225,8 @@ def signing_copy(
     """
     if contract.week_start > today:
         return {
-            "message": "See you Monday.",
-            "detail": "The signed plan is now the Thread's queue.",
+            "message": "Approved. See you Monday.",
+            "detail": "From Monday, its posts show on Today and your Posts page, each on its day.",
         }
     remaining = [
         i
@@ -246,12 +246,12 @@ def signing_copy(
         # Signed after everything in it has passed. Saying "see you Monday"
         # here would at least be true, but the week is the one that just ran.
         return {
-            "message": "Signed, with the week already behind it.",
+            "message": "Approved, though this week is already over.",
             "detail": "Nothing is left on this one. Next week's plan arrives Sunday.",
         }
     first = remaining[0]
     return {
-        "message": f"This week is yours. Next up: {first.day.title()}.",
+        "message": f"Approved. Next up: {first.day.title()}.",
         "detail": f"{first.summary} — {len(remaining)} left on the plan.",
     }
 
@@ -357,14 +357,14 @@ def release_contract(
             status_code=status.HTTP_409_CONFLICT,
             detail={
                 "error": "not_signed",
-                "message": "That week has no signature to withdraw.",
+                "message": "That week's plan is not approved, so there is nothing to withdraw.",
             },
         ) from exc
 
     store.save(user.id, reopened)
     return {
         "contract": reopened.as_dict(),
-        "note": "Your signature is withdrawn. Nothing runs until you sign again.",
+        "note": "Your approval is withdrawn. Nothing in the plan runs until you approve it again.",
     }
 
 
@@ -480,7 +480,7 @@ def propose_re_entry(
     store.save(user.id, proposed)
     return {
         "contract": proposed.as_dict(),
-        "note": "Re-entry weeks are smaller on purpose. The same signature, a lighter promise.",
+        "note": "A lighter week, to make starting again easy. Nothing runs until you approve it.",
     }
 
 
@@ -517,9 +517,9 @@ def propose_plan(
         "contract": proposed.as_dict(),
         "note": (
             f"{posts} post{'s' if posts != 1 else ''} on the days you post, for what is left "
-            "of this week. Nothing is scheduled until you sign it."
+            "of this week. Nothing is scheduled until you approve it."
             if posts
-            else "No posting days are left this week. Nothing is scheduled until you sign it."
+            else "No posting days are left this week. Nothing is scheduled until you approve it."
         ),
     }
 

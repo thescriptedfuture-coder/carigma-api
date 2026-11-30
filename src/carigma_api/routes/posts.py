@@ -178,7 +178,7 @@ def _find(plan: WeekPlan, day: str) -> Slot:
         status_code=status.HTTP_404_NOT_FOUND,
         detail={
             "error": "no_slot",
-            "message": "There is no post on that day in the week you signed.",
+            "message": "There is no post on that day in the week you approved.",
         },
     )
 

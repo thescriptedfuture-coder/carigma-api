@@ -77,7 +77,7 @@ def test_changing_the_cadence_is_what_the_row_then_says(client: TestClient, row:
     assert stored["targetRole"] == "MIS Analyst"
     assert res.json()["note"] == (
         "The next plan you are offered proposes 3 posts a week — Mon, Wed, Fri. "
-        "A week you have already signed stays as you signed it."
+        "A week you have already approved stays as you approved it."
     )
 
 

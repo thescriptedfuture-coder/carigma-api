@@ -172,18 +172,18 @@ def _sign(s: Signals) -> dict[str, Any]:
         # then the contract".
         body = (
             f"Your review of {s.review_label} is in — {_lines(s.review_lines)}. "
-            f"Read it, then sign the week: {posts} on your days."
+            f"Read it, then approve next week's plan: {posts} on your days."
         )
     else:
-        body = f"{posts} on your days. Nothing is scheduled until you sign it."
+        body = f"{posts} on your days. Nothing is scheduled until you approve it."
     return {
         "title": (
-            "Next week's plan is ready to sign"
+            "Next week's plan is ready to approve"
             if s.unsigned_week == "next"
-            else "This week's plan is waiting for your signature"
+            else "This week's plan is waiting for your approval"
         ),
         "body": body,
-        "primary": {"label": "Read and sign", "route": "/progress"},
+        "primary": {"label": "Review and approve", "route": "/progress"},
     }
 
 

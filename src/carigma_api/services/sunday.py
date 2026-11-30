@@ -105,9 +105,9 @@ def _moment(value: Any) -> datetime | None:
 
 
 def _stamp(value: Any) -> str:
-    """`SUN 22:06` — when, in the reader's time. Empty if it cannot be read."""
+    """`Sun 22:06` — when, in the reader's time. Empty if it cannot be read."""
     moment = _moment(value)
-    return f"{moment.astimezone(IST):%a %H:%M}".upper() if moment else ""
+    return f"{moment.astimezone(IST):%a %H:%M}" if moment else ""
 
 
 def _plural(n: int, one: str, many: str | None = None) -> str:
@@ -143,14 +143,16 @@ def _post_facts(slots: tuple[Slot, ...]) -> list[ReviewFact]:
 
     if planned:
         stamps = " · ".join(filter(None, (_stamp(s.published_at) for s in published)))
-        unmarked = " ".join(s.day for s in planned if s.state is not SlotState.PUBLISHED)
+        unmarked = ", ".join(s.day.title() for s in planned if s.state is not SlotState.PUBLISHED)
         # The receipt is the evidence: when each was marked, and which days
-        # were not. "Posts, this week" would be a label, not proof.
+        # were not. "Posts, this week" would be a label, not proof. Plain
+        # words since 30 Nov: these read as tags ("MARK-PUBLISHED THU 09:04")
+        # on a page users already found hard to follow.
         receipt = " · ".join(
             part
             for part in (
-                f"MARK-PUBLISHED {stamps}" if stamps else "",
-                f"NOT MARKED PUBLISHED {unmarked}" if unmarked else "",
+                f"Marked published {stamps}" if stamps else "",
+                f"not marked published: {unmarked}" if unmarked else "",
             )
             if part
         )
@@ -169,7 +171,7 @@ def _post_facts(slots: tuple[Slot, ...]) -> list[ReviewFact]:
                 ReviewFact(
                     Direction.NEUTRAL,
                     f"Skipped {slot.slot_date:%A}'s post{why}",
-                    f"SKIPPED {slot.day}",
+                    f"Marked skipped on {slot.day.title()}",
                 )
             )
 
@@ -179,7 +181,7 @@ def _post_facts(slots: tuple[Slot, ...]) -> list[ReviewFact]:
             ReviewFact(
                 Direction.DONE,
                 f"{_plural(len(outside), 'post')} published outside your plan",
-                "MARK-PUBLISHED "
+                "Marked published "
                 + " · ".join(filter(None, (_stamp(s.published_at) for s in outside))),
             )
         )
@@ -228,15 +230,15 @@ def _pipeline_facts(db: Any, user_id: str, start: str, end: str) -> list[ReviewF
         apps = by_move.get(move, [])
         if not apps:
             continue
-        names = [_short(company.get(a, "")) or "UNNAMED" for a in apps]
-        more = f" +{len(names) - NAMED} MORE" if len(names) > NAMED else ""
+        names = [_short(company.get(a, "")) or "unnamed" for a in apps]
+        more = f" and {len(names) - NAMED} more" if len(names) > NAMED else ""
         facts.append(
             ReviewFact(
                 direction,
                 f"{verb} {_plural(len(apps), noun)}",
                 # Named, so it can be checked against the board. A company
                 # we cannot name is still counted, and the receipt says so.
-                "TRACKER · " + ", ".join(names[:NAMED]) + more,
+                "From your tracker: " + ", ".join(names[:NAMED]) + more,
             )
         )
     return facts
@@ -249,7 +251,7 @@ NAMED = 3
 
 
 def _short(name: str, limit: int = 28) -> str:
-    name = name.strip().upper()
+    name = name.strip()
     return name if len(name) <= limit else name[: limit - 1].rstrip() + "…"
 
 
@@ -271,7 +273,9 @@ def _score_fact(db: Any, user_id: str, start: str, end: str) -> list[ReviewFact]
     newest = inside[0]
     before = next((r for r in rows if str(r.get("created_at") or "") < start), None)
     moment = _moment(newest.get("created_at"))
-    receipt = f"SCORE · MEASURED {moment.astimezone(IST):%a %d %b}".upper() if moment else "SCORE"
+    receipt = (
+        f"Score measured {moment.astimezone(IST):%a %d %b}" if moment else "From your score history"
+    )
     score = int(newest["score"])
     if before is None:
         return [ReviewFact(Direction.NEUTRAL, f"Profile score measured: {score}", receipt)]
