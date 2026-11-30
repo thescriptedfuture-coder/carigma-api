@@ -360,11 +360,11 @@ def test_on_monday_the_post_comes_first_and_the_review_waits_beside_it() -> None
     assert decision.primary["key"] == "post_day"
     review = next(d for d in decision.deferred if d["key"] == "week_review")
     assert review["title"] == "Your week in review"
-    assert review["body"] == "12–18 Oct · 8 lines, each with its evidence."
+    assert review["body"] == "What happened in 12–18 Oct, in 8 lines."
     assert review["time_bound"] is False
 
 
 def test_a_quiet_week_is_said_as_one() -> None:
     decision = choose(signals(review_label="12–18 Oct", review_lines=0))
 
-    assert decision.primary["body"] == "12–18 Oct was a quiet week, and the review says so."
+    assert decision.primary["body"] == "12–18 Oct was a quiet week: nothing to report."

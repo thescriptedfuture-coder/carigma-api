@@ -723,7 +723,7 @@ def test_on_monday_the_review_is_on_today_beside_the_days_post(
     body = client.get("/today", headers=token()).json()
     review = next(d for d in body["deferred"] if d["key"] == "week_review")
 
-    assert review["body"] == "12–18 Oct · 1 line, each with its evidence."
+    assert review["body"] == "What happened in 12–18 Oct, in 1 line."
     assert review["primary"] == {"label": "Read it", "route": "/progress"}
 
 

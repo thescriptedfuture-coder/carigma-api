@@ -197,9 +197,9 @@ def _review(s: Signals) -> dict[str, Any]:
     return {
         "title": "Your week in review",
         "body": (
-            f"{s.review_label} · {_lines(s.review_lines)}, each with its evidence."
+            f"What happened in {s.review_label}, in {_lines(s.review_lines)}."
             if s.review_lines
-            else f"{s.review_label} was a quiet week, and the review says so."
+            else f"{s.review_label} was a quiet week: nothing to report."
         ),
         "primary": {"label": "Read it", "route": "/progress"},
     }
@@ -225,7 +225,7 @@ def _fix_applies(s: Signals) -> bool:
 
 def _fix(s: Signals) -> dict[str, Any]:
     return {
-        "title": "One fix is waiting",
+        "title": "One profile fix is waiting",
         "body": f"{s.pending_fix} — a single change you can finish now.",
         "primary": {"label": "Apply it", "route": "/signal/linkedin"},
     }
@@ -251,7 +251,7 @@ def _matches(s: Signals) -> dict[str, Any]:
         plural = "match" if count == 1 else "matches"
         return {
             "title": f"{count} new {plural}",
-            "body": "Surfaced since you last looked.",
+            "body": "New jobs that fit your target roles, since you last looked.",
             "primary": {"label": "Open Jobs", "route": "/jobs"},
         }
 
@@ -259,7 +259,7 @@ def _matches(s: Signals) -> dict[str, Any]:
     plural = "match" if count == 1 else "matches"
     return {
         "title": f"{count} {plural} waiting",
-        "body": "Your feed, as it stands.",
+        "body": "Jobs that fit your target roles, waiting on your Jobs page.",
         "primary": {"label": "Open Jobs", "route": "/jobs"},
     }
 
@@ -288,8 +288,8 @@ def _standing(s: Signals) -> dict[str, Any]:
     """
     return {
         "title": "Nothing is due today",
-        "body": "A quiet day is a real answer. It is a good moment to look at the week ahead.",
-        "primary": {"label": "See the week", "route": "/posts"},
+        "body": "Nothing needs doing today. A good time to look over this week's posts.",
+        "primary": {"label": "See this week's posts", "route": "/posts"},
     }
 
 
